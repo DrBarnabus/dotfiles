@@ -66,6 +66,7 @@
     "alt-z": "pane.zoom",
     "alt-shift-n": "space.new",
     "alt-shift-g": "mod.open:worktree",
+    "alt-shift-z": "tidy-side.zed",
     "alt-shift-t": "tab.rename",
     "alt-shift-w": "mod.open:picker",
     "alt-shift-p": "pane.rename",

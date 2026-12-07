@@ -213,6 +213,20 @@
           "platforms": [
             "windows"
           ]
+        },
+        {
+          "path": "~/.config/herdr-app/layouts/tidy.json",
+          "type": "file",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "path": "~/.config/herdr-app/mods/tidy-side",
+          "type": "directory",
+          "platforms": [
+            "windows"
+          ]
         }
       ]
     }
