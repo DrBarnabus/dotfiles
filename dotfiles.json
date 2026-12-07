@@ -229,6 +229,18 @@
           ]
         }
       ]
+    },
+    {
+      "name": "herdr-core",
+      "sources": [
+        {
+          "path": "~/.config/herdr-core/config.toml",
+          "type": "file",
+          "platforms": [
+            "windows"
+          ]
+        }
+      ]
     }
   ]
 }
