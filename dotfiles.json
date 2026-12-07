@@ -189,6 +189,32 @@
           ]
         }
       ]
+    },
+    {
+      "name": "herdr-app",
+      "sources": [
+        {
+          "path": "~/.config/herdr-app/keys.json",
+          "type": "file",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "path": "~/.config/herdr-app/settings.json",
+          "type": "file",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "path": "~/.config/herdr-app/themes/catppuccin.json",
+          "type": "file",
+          "platforms": [
+            "windows"
+          ]
+        }
+      ]
     }
   ]
 }
