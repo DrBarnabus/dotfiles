@@ -1,6 +1,6 @@
 {
   "name": "mods",
   "version": "0.1.0",
-  "description": "Status line, subagent rows, branch protection and subagent effort cap",
+  "description": "Status line, subagent rows, branch protection, subagent effort cap and Explore on Haiku",
   "types": "./types/index.d.ts"
 }
