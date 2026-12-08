@@ -1,8 +1,3 @@
-if [[ -z "$HERDR_ENV" && ( "$_platform" != linux-wsl || -n "$WT_SESSION" ) ]] \
-  && command -v herdr &>/dev/null && [[ -t 1 ]]; then
-  herdr
-fi
-
 # Zinit plugin manager
 ZINIT_HOME="${HOME}/.local/share/zinit/zinit.git"
 [ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"

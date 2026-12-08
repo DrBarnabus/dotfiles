@@ -5,10 +5,6 @@
       "name": "claude",
       "sources": [
         {
-          "path": "~/.claude/hooks",
-          "type": "directory"
-        },
-        {
           "path": "~/.claude/skills",
           "type": "directory"
         },
@@ -163,30 +159,6 @@
           "path_overrides": {
             "windows": "~/AppData/Roaming/Zed/keymap.json"
           }
-        }
-      ]
-    },
-    {
-      "name": "herdr",
-      "sources": [
-        {
-          "path": "~/.config/herdr/config.toml",
-          "type": "file",
-          "platforms": [
-            "!windows"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "herdr-windows",
-      "sources": [
-        {
-          "path": "~/.config/herdr/config.toml",
-          "type": "file",
-          "platforms": [
-            "windows"
-          ]
         }
       ]
     },
