@@ -27,12 +27,12 @@ function stubEngine(
 }
 
 test("an Agent call above the cap is refused with the cap", async ($, on) => {
-  stubEngine(on, { CLAUDE_CODE_SUBAGENT_EFFORT: "medium" }, "feature");
+  stubEngine(on, {}, "feature");
 
   const refused = await $.tool.call({ tool: "Agent", description: "d", prompt: "p", effort: "max" });
-  expect(outcome(refused)).toContain("capped at medium");
+  expect(outcome(refused)).toContain("capped at xhigh");
 
-  const allowed = await $.tool.call({ tool: "Agent", description: "d", prompt: "p", effort: "low" });
+  const allowed = await $.tool.call({ tool: "Agent", description: "d", prompt: "p", effort: "xhigh" });
   expect(outcome(allowed)).toBe("ran");
 
   const fork = await $.tool.call({ tool: "Agent", description: "d", prompt: "p", subagent_type: "fork", effort: "max" });
@@ -113,10 +113,10 @@ test("a cd to a home-relative path is expanded", async ($, on) => {
   expect(dirs).toContain("/home/me/other-repo");
 });
 
-test("an unset effort cap allows any effort", async ($, on) => {
-  stubEngine(on, {}, "feature");
+test("the default subagent effort does not lower the cap", async ($, on) => {
+  stubEngine(on, { CLAUDE_CODE_SUBAGENT_EFFORT: "medium" }, "feature");
 
-  const ran = await $.tool.call({ tool: "Agent", description: "d", prompt: "p", effort: "max" });
+  const ran = await $.tool.call({ tool: "Agent", description: "d", prompt: "p", effort: "high" });
   expect(outcome(ran)).toBe("ran");
 });
 
