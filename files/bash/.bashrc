@@ -1,6 +1,4 @@
-export MSYS=winsymlinks:nativestrict
-export XDG_CONFIG_HOME=~/.config
-export MSYS2_ENV_CONV_EXCL=FPATH
+source "$HOME/.config/shell/msys.sh"
 [[ ${FPATH:-} == *\;* ]] && unset FPATH
 
 # Launch zsh for interactive sessions

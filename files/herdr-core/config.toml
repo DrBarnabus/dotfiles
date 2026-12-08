@@ -1,1 +1,1 @@
-shell = ["C:/Program Files/Git/bin/bash.exe"]
+shell = ["C:/Program Files/Git/usr/bin/zsh.exe", "-l"]

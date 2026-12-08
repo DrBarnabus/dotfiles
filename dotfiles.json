@@ -115,6 +115,13 @@
         {
           "path": "~/.zshrc.d",
           "type": "directory"
+        },
+        {
+          "path": "~/.zshenv",
+          "type": "file",
+          "platforms": [
+            "windows"
+          ]
         }
       ]
     },

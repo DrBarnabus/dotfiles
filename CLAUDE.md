@@ -57,8 +57,9 @@ Prefer setting `XDG_CONFIG_HOME=~/.config` for XDG-aware tools; use `path_overri
 - Repo file path is `files/<group>/<basename>`, so per-platform variants of the same filename need separate groups
 - On Windows, real NTFS symlinks require Developer Mode + `MSYS=winsymlinks:nativestrict`
 - Symlinks are never overwritten if pointing elsewhere (safety)
+- herdr-core on Windows runs `zsh.exe -l` directly: it tracks a pane's folder through the process it started, and MSYS `exec zsh` leaves the original `bash.exe` behind with a folder that never changes. `.zshenv` supplies what Git Bash's wrapper and `.bashrc` would (`MSYSTEM`, `shell/msys.sh`)
 - herdr-core on WSL needs `loginctl enable-linger` (machine-local, not tracked), or logind tears down `/run/user/<uid>` and breaks fnm/node in panes
-- Never export `FPATH` from zsh: MSYS2 rewrites exported path-like vars to Windows form when the environment crosses into a native `.exe` and never converts them back, so a herdr pane's zsh imports a `;`-joined value and every `autoload` fails. `.bashrc` unsets a mangled `FPATH` and sets `MSYS2_ENV_CONV_EXCL`
+- Never export `FPATH` from zsh: MSYS2 rewrites exported path-like vars to Windows form when the environment crosses into a native `.exe` and never converts them back, so a herdr pane's zsh imports a `;`-joined value and every `autoload` fails. `.bashrc` unsets a mangled `FPATH` and `shell/msys.sh` sets `MSYS2_ENV_CONV_EXCL`
 
 ## Vendored Skills
 
