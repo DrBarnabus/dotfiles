@@ -176,35 +176,43 @@
           "path": "~/.config/herdr-app/keys.json",
           "type": "file",
           "platforms": [
-            "windows"
-          ]
+            "windows",
+            "darwin"
+          ],
+          "target_overrides": {
+            "darwin": "keys.macos.json"
+          }
         },
         {
           "path": "~/.config/herdr-app/settings.json",
           "type": "file",
           "platforms": [
-            "windows"
+            "windows",
+            "darwin"
           ]
         },
         {
           "path": "~/.config/herdr-app/themes/catppuccin.json",
           "type": "file",
           "platforms": [
-            "windows"
+            "windows",
+            "darwin"
           ]
         },
         {
           "path": "~/.config/herdr-app/layouts/tidy.json",
           "type": "file",
           "platforms": [
-            "windows"
+            "windows",
+            "darwin"
           ]
         },
         {
           "path": "~/.config/herdr-app/mods/tidy-side",
           "type": "directory",
           "platforms": [
-            "windows"
+            "windows",
+            "darwin"
           ]
         }
       ]
