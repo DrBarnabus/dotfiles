@@ -3,7 +3,7 @@
     "$schema": "https://aka.ms/terminal-profiles-schema",
     "actions": [],
     "copyFormatting": "none",
-    "defaultProfile": "{4afffeee-45db-55ac-9bc0-2b1d4f7ea044}",
+    "defaultProfile": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
     "keybindings": [],
     "newTabMenu": 
     [
@@ -22,12 +22,13 @@
             },
             "padding": "0",
             "scrollbarState": "hidden",
-            "unfocusedAppearance": {
+            "unfocusedAppearance": 
+            {
                 "opacity": 85,
                 "useAcrylic": true
             }
         },
-        "list":
+        "list": 
         [
             {
                 "guid": "{4afffeee-45db-55ac-9bc0-2b1d4f7ea044}",
