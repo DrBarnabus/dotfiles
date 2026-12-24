@@ -405,9 +405,9 @@ list_configurations() {
 
                 # Check status if verbose
                 if [[ "$type" == "file" ]]; then
-                    local basename expected_target status
-                    basename=$(basename "$expanded_path")
-                    expected_target="$REPO_DIR/files/$name/$basename"
+                    local target_name expected_target status
+                    target_name=$(resolve_target "$source")
+                    expected_target="$REPO_DIR/files/$name/$target_name"
                     status=$(check_symlink_status "$expanded_path" "$expected_target")
                 elif [[ "$type" == "directory" ]]; then
                     local expected_target status
@@ -416,9 +416,9 @@ list_configurations() {
                         expected_target="$REPO_DIR/files/$name"
                     else
                         # For regular directories, target includes the basename
-                        local basename
-                        basename=$(basename "$expanded_path")
-                        expected_target="$REPO_DIR/files/$name/$basename"
+                        local target_name
+                        target_name=$(resolve_target "$source")
+                        expected_target="$REPO_DIR/files/$name/$target_name"
                     fi
                     status=$(check_symlink_status "$expanded_path" "$expected_target")
                 fi

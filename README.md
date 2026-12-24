@@ -54,6 +54,7 @@ All dotfiles are defined in `dotfiles.json`:
 - **platforms** (optional): Array of platforms to include. Prefix with `!` to exclude (e.g. `["!windows"]`)
 - **extract** (optional): Extract a specific field from a JSON file (`field` + `target` filename)
 - **path_overrides** (optional): Platform-specific path overrides (e.g. `{"windows": "~/AppData/Local/tool"}`)
+- **target_overrides** (optional): Platform-specific names within `files/<group>/` (e.g. `{"darwin": "keys.macos.json"}`), for when one path needs different content per platform
 - **symlink_mode** (optional): `"contents"` (default) copies directory contents; `"directory"` symlinks the whole folder
 
 ### Repository Layout

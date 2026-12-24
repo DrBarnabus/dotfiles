@@ -190,7 +190,7 @@ verify_configuration() {
             fi
         elif [[ "$type" == "file" ]]; then
             local filename repo_file
-            filename=$(basename "$path")
+            filename=$(resolve_target "$source")
             repo_file="$REPO_DIR/files/$config_name/$filename"
             verify_symlink "$path" "$repo_file" "$config_name" || issues=$((issues + 1))
         elif [[ "$type" == "directory" ]]; then
@@ -199,7 +199,7 @@ verify_configuration() {
                 repo_dir="$REPO_DIR/files/$config_name"
             else
                 local dirname
-                dirname=$(basename "$path")
+                dirname=$(resolve_target "$source")
                 repo_dir="$REPO_DIR/files/$config_name/$dirname"
             fi
             verify_symlink "$path" "$repo_dir" "$config_name" || issues=$((issues + 1))

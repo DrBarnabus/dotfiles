@@ -102,6 +102,24 @@ resolve_path() {
     fi
 }
 
+# Return the filename a source is stored under in files/<group>/, respecting
+# target_overrides.
+# Usage: resolve_target <source_json>
+resolve_target() {
+    local source_json="$1"
+    local current_platform
+    current_platform=$(detect_platform)
+
+    local override
+    override=$(echo "$source_json" | jq -r ".target_overrides.$current_platform // empty")
+
+    if [[ -n "$override" ]]; then
+        echo "$override"
+    else
+        basename "$(resolve_path "$source_json")"
+    fi
+}
+
 # ── Dependency checking ──────────────────────────────────────────────────────
 
 check_dependencies() {

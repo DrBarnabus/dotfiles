@@ -107,9 +107,8 @@ create_symlink() {
 handle_file_source() {
     local source_path="$1"
     local config_name="$2"
+    local filename="$3"
 
-    local filename
-    filename=$(basename "$source_path")
     local repo_file="$REPO_DIR/files/$config_name/$filename"
 
     # Import existing file to repository if:
@@ -133,9 +132,8 @@ handle_file_source() {
 handle_directory_source() {
     local source_path="$1"
     local config_name="$2"
+    local dirname="$3"
 
-    local dirname
-    dirname=$(basename "$source_path")
     local repo_dir="$REPO_DIR/files/$config_name/$dirname"
 
     # Import existing directory to repository if:
@@ -267,12 +265,12 @@ process_config() {
             target=$(echo "$extract" | jq -r ".target")
             handle_extract_source "$path" "$field" "$target" "$config_name" && success_count=$((success_count + 1)) || failure_count=$((failure_count + 1))
         elif [[ "$type" == "file" ]]; then
-            handle_file_source "$path" "$config_name" && success_count=$((success_count + 1)) || failure_count=$((failure_count + 1))
+            handle_file_source "$path" "$config_name" "$(resolve_target "$source")" && success_count=$((success_count + 1)) || failure_count=$((failure_count + 1))
         elif [[ "$type" == "directory" ]]; then
             if [[ "$symlink_mode" == "directory" ]]; then
                 handle_directory_symlink_source "$path" "$config_name" && success_count=$((success_count + 1)) || failure_count=$((failure_count + 1))
             else
-                handle_directory_source "$path" "$config_name" && success_count=$((success_count + 1)) || failure_count=$((failure_count + 1))
+                handle_directory_source "$path" "$config_name" "$(resolve_target "$source")" && success_count=$((success_count + 1)) || failure_count=$((failure_count + 1))
             fi
         else
             log_error "Unknown source type: $type"

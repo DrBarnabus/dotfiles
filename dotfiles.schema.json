@@ -66,6 +66,13 @@
                   "additionalProperties": {
                     "type": "string"
                   }
+                },
+                "target_overrides": {
+                  "type": "object",
+                  "description": "Platform-specific names for the source within files/<group>/, keyed by platform name. Defaults to the basename of the path. Ignored for 'extract' sources and symlink_mode 'directory'.",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
                 }
               },
               "required": ["path", "type"],

@@ -54,7 +54,7 @@ Prefer setting `XDG_CONFIG_HOME=~/.config` for XDG-aware tools; use `path_overri
 - Sources array parsing uses `jq -c '.[]'` with process substitution to avoid subshell issues
 - Platform detection supports: linux, darwin, wsl, windows (Git Bash/MSYS2)
 - Platform filters support `!` negation (e.g. `["!windows"]` matches all except Windows)
-- Repo file path is `files/<group>/<basename>`, so per-platform variants of the same filename need separate groups
+- Repo file path is `files/<group>/<basename>`; use `target_overrides` (e.g. `{"darwin": "keys.macos.json"}`) for per-platform variants of the same file
 - On Windows, real NTFS symlinks require Developer Mode + `MSYS=winsymlinks:nativestrict`
 - Symlinks are never overwritten if pointing elsewhere (safety)
 - herdr-core on Windows runs `zsh.exe -l` directly: it tracks a pane's folder through the process it started, and MSYS `exec zsh` leaves the original `bash.exe` behind with a folder that never changes. `.zshenv` supplies what Git Bash's wrapper and `.bashrc` would (`MSYSTEM`, `shell/msys.sh`)
