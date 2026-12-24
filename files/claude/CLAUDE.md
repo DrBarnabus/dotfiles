@@ -27,5 +27,5 @@ You may set `model` and `effort` on Agent calls, and should choose both by the j
 - Raise to `xhigh` only after a `high` attempt has fallen short. `max` is refused.
 - A subagent sees only its brief, so delegate work that can be fully briefed; keep changes that depend on this conversation's context in the main session unless it is orchestrating.
 - Keep to about 3–5 delegations per task, and don't delegate what a handful of tool calls would do.
-- Brief each subagent with the objective, the files or sources to use, the output format and where its task ends. Tell every subagent to run a real check (tests, a build or a re-read) before reporting a change as done, and Haiku and Sonnet subagents not to call the advisor for routine work.
+- Brief each subagent with the objective, the files or sources to use, the output format and where its task ends. Tell every subagent to run a real check (tests, a build or a re-read) before reporting a change as done.
 - Teammates ignore a per-call `effort`, so give a teammate a definition with `effort` in its frontmatter.

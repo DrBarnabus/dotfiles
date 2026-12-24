@@ -121,6 +121,5 @@
   "inputNeededNotifEnabled": false,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
-  "skipWorkflowUsageWarning": true,
-  "advisorModel": "fable"
+  "skipWorkflowUsageWarning": true
 }
