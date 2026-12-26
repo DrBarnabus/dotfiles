@@ -168,7 +168,7 @@ Remove configuration and associated symlinks
 
 Behavior:
 
-- Removes symlinks from home directory
+- Removes symlinks from home directory, leaving any that point outside the repository
 - Archives configuration to `backups/removed_<timestamp>_<name>/`
 - Updates dotfiles.json
 
@@ -184,7 +184,7 @@ Options:
 
 - `-v, --verbose` - Show detailed information including:
   - Individual source paths
-  - Symlink status (ok/missing/broken/not-symlink)
+  - Symlink status (ok/missing/incorrect/not-symlink), or that the source is not for this platform
   - Platform restrictions
   - Extract specifications
 

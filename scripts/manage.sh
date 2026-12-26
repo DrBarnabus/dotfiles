@@ -285,9 +285,16 @@ remove_configuration() {
         local path expanded_path
         path=$(resolve_path "$source")
         expanded_path=$(expand_path "$path")
+        if ! check_platform_match "$(echo "$source" | jq -r '.platforms // empty')"; then
+            continue
+        fi
         if [[ -L "$expanded_path" ]]; then
-            rm "$expanded_path"
-            log_success "Removed symlink: $expanded_path"
+            if [[ "$(readlink "$expanded_path")" == "$(resolve_link_target "$name" "$source")" ]]; then
+                rm "$expanded_path"
+                log_success "Removed symlink: $expanded_path"
+            else
+                log_warn "Symlink points elsewhere, skipping: $expanded_path"
+            fi
         elif [[ -e "$expanded_path" ]]; then
             log_warn "Not a symlink, skipping: $expanded_path"
         fi
@@ -366,7 +373,7 @@ list_configurations() {
         config=$(parse_json "$MANIFEST_FILE" ".groups[$i]")
         name=$(echo "$config" | parse_json /dev/stdin ".name" | head -1)
         sources=$(echo "$config" | parse_json /dev/stdin ".sources")
-        source_count=$(echo "$sources" | jq -s 'length')
+        source_count=$(echo "$sources" | jq 'length')
 
         echo -e "${GREEN}$name${NC} ($source_count source$([ "$source_count" -ne 1 ] && echo "s"))"
 
@@ -388,27 +395,18 @@ list_configurations() {
                 [[ -n "$symlink_mode" ]] && [[ "$symlink_mode" != "null" ]] && echo -n ", symlink_mode: $symlink_mode"
                 echo -n ")"
 
-                # Check status if verbose
-                if [[ "$type" == "file" ]]; then
-                    local target_name expected_target status
-                    target_name=$(resolve_target "$source")
-                    expected_target="$REPO_DIR/files/$name/$target_name"
-                    status=$(check_symlink_status "$expanded_path" "$expected_target")
-                elif [[ "$type" == "directory" ]]; then
-                    local expected_target status
-                    if [[ "$symlink_mode" == "directory" ]]; then
-                        # For directory symlinks, target is directly in the config dir
-                        expected_target="$REPO_DIR/files/$name"
-                    else
-                        # For regular directories, target includes the basename
-                        local target_name
-                        target_name=$(resolve_target "$source")
-                        expected_target="$REPO_DIR/files/$name/$target_name"
-                    fi
-                    status=$(check_symlink_status "$expanded_path" "$expected_target")
+                local status
+                if ! check_platform_match "$platforms"; then
+                    status="other-platform"
+                elif [[ "$extract" != "null" ]]; then
+                    status="extract"
+                    [[ -e "$expanded_path" ]] || status="missing"
+                else
+                    status=$(check_symlink_status "$expanded_path" "$(resolve_link_target "$name" "$source")")
                 fi
 
                 case "$status" in
+                    other-platform) echo -e " ${BLUE}- not for this platform${NC}" ;;
                     ok) echo -e " ${GREEN}✓${NC}" ;;
                     missing) echo -e " ${YELLOW}⚠ missing${NC}" ;;
                     incorrect) echo -e " ${RED}✗ incorrect symlink${NC}" ;;

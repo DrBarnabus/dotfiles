@@ -130,6 +130,19 @@ resolve_target() {
     fi
 }
 
+# Return the repository path a source's symlink should point to.
+# Usage: resolve_link_target <config_name> <source_json>
+resolve_link_target() {
+    local config_name="$1"
+    local source_json="$2"
+
+    if [[ "$(echo "$source_json" | jq -r '.symlink_mode')" == "directory" ]]; then
+        echo "$REPO_DIR/files/$config_name"
+    else
+        echo "$REPO_DIR/files/$config_name/$(resolve_target "$source_json")"
+    fi
+}
+
 # ── Dependency checking ──────────────────────────────────────────────────────
 
 check_dependencies() {
