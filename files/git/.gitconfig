@@ -1,5 +1,3 @@
-[include]
-	path = ~/.gitconfig.local
 [user]
 	email = 16451892+DrBarnabus@users.noreply.github.com
 	name = Daniel Woodward
@@ -61,3 +59,7 @@
 [alias]
 	fpush = push --force-with-lease
 	lol = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit -10
+
+# Keep last, so machine-local settings override the ones above
+[include]
+	path = ~/.gitconfig.local
