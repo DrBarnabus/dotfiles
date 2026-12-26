@@ -40,35 +40,6 @@ NOTES:
 EOF
 }
 
-create_backup() {
-    local source="$1"
-    local config_name="$2"
-    local timestamp
-    timestamp=$(date +"%Y-%m-%d_%H%M%S")
-    local backup_path="$BACKUP_DIR/$timestamp/$config_name"
-
-    if [[ -e "$source" ]]; then
-        mkdir -p "$backup_path"
-        log_info "Creating backup of $source"
-        cp -rL "$source" "$backup_path/" || {
-            log_error "Failed to backup $source"
-            return 1
-        }
-    fi
-    return 0
-}
-
-cleanup_old_backups() {
-    if [[ -d "$BACKUP_DIR" ]]; then
-        local backup_count
-        backup_count=$(find "$BACKUP_DIR" -maxdepth 1 -type d | tail -n +2 | wc -l)
-        if [[ $backup_count -gt 5 ]]; then
-            log_info "Cleaning up old backups (keeping last 5)"
-            find "$BACKUP_DIR" -maxdepth 1 -type d | tail -n +2 | sort | head -n "$((backup_count - 5))" | xargs rm -rf
-        fi
-    fi
-}
-
 create_symlink() {
     local source="$1"
     local target="$2"
@@ -199,7 +170,7 @@ handle_extract_source() {
             echo "{}" > "$source_path"
             log_info "Created empty source file: $source_path"
         else
-            create_backup "$source_path" "$config_name"
+            create_backup "$source_path" "$config_name" || return 1
         fi
 
         # Merge repo content into source file

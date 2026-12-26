@@ -268,7 +268,7 @@ backups/
 └── removed_20250722_120102_vim/  # Archived file groups
 ```
 
-Automatic cleanup keeps last 5 timestamped backups.
+Each run writes to a single timestamped directory. Automatic cleanup keeps the last 5 of these and never prunes `removed_*` archives.
 
 ## Development Guidelines
 

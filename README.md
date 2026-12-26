@@ -69,7 +69,7 @@ All dotfiles are defined in `dotfiles.json`:
 │   ├── install.sh         # Creates symlinks and imports files
 │   ├── update.sh          # Updates symlinks and syncs changes
 │   └── manage.sh          # Add/remove/list configurations
-└── backups/               # Automatic backups (last 5 kept)
+└── backups/               # Automatic backups (last 5 runs kept)
 ```
 
 ## Platform Support

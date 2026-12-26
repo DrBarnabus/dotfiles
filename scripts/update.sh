@@ -215,29 +215,6 @@ verify_configuration() {
     fi
 }
 
-cleanup_old_backups() {
-    if [[ "$DRY_RUN" == "true" ]]; then
-        if [[ -d "$BACKUP_DIR" ]]; then
-            local backup_count
-            backup_count=$(find "$BACKUP_DIR" -maxdepth 1 -type d | tail -n +2 | wc -l)
-            if [[ $backup_count -gt 5 ]]; then
-                log_dry_run "Clean up old backups (keeping last 5)"
-            fi
-        fi
-        return 0
-    fi
-
-    if [[ -d "$BACKUP_DIR" ]]; then
-        local backup_count
-        backup_count=$(find "$BACKUP_DIR" -maxdepth 1 -type d | tail -n +2 | wc -l)
-        if [[ $backup_count -gt 5 ]]; then
-            log_info "Cleaning up old backups (keeping last 5)"
-            find "$BACKUP_DIR" -maxdepth 1 -type d | tail -n +2 | sort | head -n "$((backup_count - 5))" | xargs rm -rf
-            log_success "Removed $((backup_count - 5)) old backup(s)"
-        fi
-    fi
-}
-
 main() {
     local force_update=false
     local skip_pull=false
@@ -317,7 +294,11 @@ main() {
         fi
     done
 
-    cleanup_old_backups
+    if [[ "$DRY_RUN" == "true" ]]; then
+        [[ -z "$(list_excess_backups)" ]] || log_dry_run "Clean up old backups (keeping last $BACKUPS_TO_KEEP)"
+    else
+        cleanup_old_backups
+    fi
 
     echo
     if [[ $successful_configs -eq $total_configs ]]; then

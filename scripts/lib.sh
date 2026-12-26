@@ -134,6 +134,44 @@ check_dependencies() {
     fi
 }
 
+# ── Backups ──────────────────────────────────────────────────────────────────
+
+# Shared by every backup in a run, so pruning keeps or drops a run as a whole.
+BACKUP_TIMESTAMP=$(date +"%Y-%m-%d_%H%M%S")
+BACKUPS_TO_KEEP=5
+
+create_backup() {
+    local source="$1"
+    local config_name="$2"
+    local backup_path="$BACKUP_DIR/$BACKUP_TIMESTAMP/$config_name"
+
+    if [[ -e "$source" ]]; then
+        mkdir -p "$backup_path"
+        log_info "Creating backup of $source"
+        cp -rL "$source" "$backup_path/" || {
+            log_error "Failed to backup $source"
+            return 1
+        }
+    fi
+    return 0
+}
+
+# List the timestamped backups beyond the retention limit. removed_* archives are
+# not listed, as they are kept until deleted by hand.
+list_excess_backups() {
+    [[ -d "$BACKUP_DIR" ]] || return 0
+
+    find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*' | sort -r | tail -n "+$((BACKUPS_TO_KEEP + 1))"
+}
+
+cleanup_old_backups() {
+    local backup
+    while IFS= read -r backup; do
+        log_info "Removing old backup (keeping last $BACKUPS_TO_KEEP): $backup"
+        rm -rf "$backup"
+    done < <(list_excess_backups)
+}
+
 # ── JSON helpers ─────────────────────────────────────────────────────────────
 
 parse_json() {
