@@ -21,6 +21,7 @@ COMMANDS:
 
         OPTIONS:
             --extract field:target    Extract JSON field to separate file
+                                     (applies to the path before it)
             --platform platform       Restrict to specific platform(s)
                                      (linux, darwin, wsl, windows)
                                      Prefix with ! to exclude a platform
@@ -100,7 +101,15 @@ add_configuration() {
                     log_error "Missing value for --extract"
                     return 1
                 fi
-                extract_specs+=("$2")
+                if [[ ! "$2" =~ ^[^:]+:.+$ ]]; then
+                    log_error "Invalid --extract: $2. Must be field:target"
+                    return 1
+                fi
+                if [[ ${#paths[@]} -eq 0 ]]; then
+                    log_error "--extract must follow the path it applies to"
+                    return 1
+                fi
+                extract_specs[$((${#paths[@]} - 1))]="$2"
                 shift 2
                 ;;
             --platform)
@@ -178,7 +187,7 @@ add_configuration() {
 
         # Start source object
         [[ "$first" == "true" ]] && first=false || sources_json+=","
-        sources_json+="{\"path\":\"$path\",\"type\":\"$type\""
+        sources_json+="{\"path\":\"$(collapse_path "$path")\",\"type\":\"$type\""
 
         # Add platform restrictions if specified
         if [[ ${#platforms[@]} -gt 0 ]]; then
@@ -196,27 +205,49 @@ add_configuration() {
             sources_json+=",\"symlink_mode\":\"$symlink_mode\""
         fi
 
-        # Check if this path has an extract spec
-        if [[ ${#extract_specs[@]} -gt 0 ]]; then
-            for spec in "${extract_specs[@]}"; do
-                if [[ "$spec" =~ ^([^:]+):(.+)$ ]]; then
-                    local field="${BASH_REMATCH[1]}"
-                    local target="${BASH_REMATCH[2]}"
-
-                    # Only apply extract to the path that ends with the filename being extracted from
-                    local basename_path
-                    basename_path=$(basename "$expanded_path")
-                    if [[ "$basename_path" == "$(basename "$path")" ]]; then
-                        sources_json+=",\"extract\":{\"field\":\"$field\",\"target\":\"$target\"}"
-                        break
-                    fi
-                fi
-            done
+        local extract_spec="${extract_specs[$i]:-}"
+        if [[ -n "$extract_spec" ]]; then
+            sources_json+=",\"extract\":{\"field\":\"${extract_spec%%:*}\",\"target\":\"${extract_spec#*:}\"}"
         fi
 
         sources_json+="}"
     done
     sources_json+="]"
+
+    # Create files directory
+    mkdir -p "$REPO_DIR/files/$name"
+    log_success "Created directory: files/$name"
+
+    # Copy initial files if they exist (skip files with extract specs)
+    for i in "${!paths[@]}"; do
+        local path="${paths[$i]}"
+        local expanded_path should_skip=false
+        expanded_path=$(expand_path "$path")
+
+        if [[ -n "${extract_specs[$i]:-}" ]] && [[ -f "$expanded_path" ]]; then
+            should_skip=true
+            log_info "Skipping copy of $expanded_path (will use extraction instead)"
+        fi
+
+        if [[ "$should_skip" == "false" ]] && [[ -e "$expanded_path" ]]; then
+            local basename
+            basename=$(basename "$expanded_path")
+            if [[ -d "$expanded_path" ]]; then
+                # Check if this directory should use directory symlink mode
+                if [[ -n "$symlink_mode" ]] && [[ "$symlink_mode" == "directory" ]]; then
+                    # For directory symlink mode, copy contents directly to config dir
+                    cp -r "$expanded_path/." "$REPO_DIR/files/$name/"
+                    log_success "Copied directory contents for symlink mode: $expanded_path -> files/$name/"
+                else
+                    cp -r "$expanded_path" "$REPO_DIR/files/$name/$basename"
+                    log_success "Copied directory: $expanded_path -> files/$name/$basename"
+                fi
+            else
+                cp "$expanded_path" "$REPO_DIR/files/$name/$basename"
+                log_success "Copied file: $expanded_path -> files/$name/$basename"
+            fi
+        fi
+    done
 
     # Create the new configuration object
     local new_config="{\"name\":\"$name\",\"sources\":$sources_json}"
@@ -232,52 +263,6 @@ add_configuration() {
         log_error "Failed to update manifest"
         return 1
     fi
-
-    # Create files directory
-    mkdir -p "$REPO_DIR/files/$name"
-    log_success "Created directory: files/$name"
-
-    # Copy initial files if they exist (skip files with extract specs)
-    for i in "${!paths[@]}"; do
-        local path="${paths[$i]}"
-        local expanded_path should_skip=false
-        expanded_path=$(expand_path "$path")
-
-        # Check if this path has an extract spec
-        if [[ ${#extract_specs[@]} -gt 0 ]]; then
-            for spec in "${extract_specs[@]}"; do
-                if [[ "$spec" =~ ^([^:]+):(.+)$ ]]; then
-                    # Extract specs apply to files that match the path
-                    local basename_path
-                    basename_path=$(basename "$expanded_path")
-                    if [[ "$basename_path" == "$(basename "$path")" ]] && [[ -f "$expanded_path" ]]; then
-                        should_skip=true
-                        log_info "Skipping copy of $expanded_path (will use extraction instead)"
-                        break
-                    fi
-                fi
-            done
-        fi
-
-        if [[ "$should_skip" == "false" ]] && [[ -e "$expanded_path" ]]; then
-            local basename
-            basename=$(basename "$expanded_path")
-            if [[ -d "$expanded_path" ]]; then
-                # Check if this directory should use directory symlink mode
-                if [[ -n "$symlink_mode" ]] && [[ "$symlink_mode" == "directory" ]]; then
-                    # For directory symlink mode, copy contents directly to config dir
-                    cp -r "$expanded_path/"* "$REPO_DIR/files/$name/" 2>/dev/null || true
-                    log_success "Copied directory contents for symlink mode: $expanded_path -> files/$name/"
-                else
-                    cp -r "$expanded_path" "$REPO_DIR/files/$name/$basename"
-                    log_success "Copied directory: $expanded_path -> files/$name/$basename"
-                fi
-            else
-                cp "$expanded_path" "$REPO_DIR/files/$name/$basename"
-                log_success "Copied file: $expanded_path -> files/$name/$basename"
-            fi
-        fi
-    done
 
     log_info "Configuration '$name' added successfully"
     log_info "Run './scripts/install.sh' to create symlinks"

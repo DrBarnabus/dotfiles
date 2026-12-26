@@ -140,7 +140,7 @@ Add new configuration to dotfiles.json
 Options:
 
 - `--platform <platforms>` - Comma-separated platform list (linux, darwin, wsl, windows). Prefix with `!` to exclude (e.g. `!windows`)
-- `--extract <field:target>` - JSON extraction spec
+- `--extract <field:target>` - JSON extraction spec, applied to the path before it
 
 Examples:
 

@@ -82,6 +82,16 @@ check_platform_match() {
 expand_path() {
     local path="$1"
     path="${path/#\~/$HOME}"
+    echo "${path%/}"
+}
+
+# Inverse of expand_path, for storing paths that work on any machine.
+collapse_path() {
+    local path
+    path=$(expand_path "$1")
+    if [[ "$path" == "$HOME"/* ]]; then
+        path="~${path#"$HOME"}"
+    fi
     echo "$path"
 }
 
