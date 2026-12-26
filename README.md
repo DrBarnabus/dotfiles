@@ -119,6 +119,8 @@ The following auto-install on first launch and do not need manual setup:
    winget install jqlang.jq Neovim.Neovim junegunn.fzf ajeetdsouza.zoxide sharkdp.bat eza-community.eza dandavison.delta JanDeDobbeleer.OhMyPosh Schniz.fnm LLVM.LLVM BurntSushi.ripgrep.MSVC sharkdp.fd
    cargo install --locked tree-sitter-cli
    fnm install --lts
+   npm install -g corepack
+   corepack enable pnpm
    corepack prepare pnpm@latest --activate
    ```
 
@@ -127,7 +129,7 @@ For tools that use different paths on Windows, prefer setting `XDG_CONFIG_HOME=~
 ### Linux / WSL
 
 ```bash
-sudo apt install git jq zsh build-essential
+sudo apt install git jq zsh unzip build-essential
 ```
 
 Install [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux), then:
@@ -136,6 +138,8 @@ Install [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux), then:
 brew install neovim tmux fzf zoxide bat eza git-delta oh-my-posh fnm llvm ripgrep fd
 cargo install --locked tree-sitter-cli
 fnm install --lts
+npm install -g corepack
+corepack enable pnpm
 corepack prepare pnpm@latest --activate
 pnpm add -g wsl-open
 chsh -s $(which zsh)
@@ -159,5 +163,7 @@ Install [Homebrew](https://brew.sh), then:
 brew install jq neovim tmux fzf zoxide bat eza git-delta oh-my-posh fnm llvm ripgrep fd
 cargo install --locked tree-sitter-cli
 fnm install --lts
+npm install -g corepack
+corepack enable pnpm
 corepack prepare pnpm@latest --activate
 ```
