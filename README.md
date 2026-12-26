@@ -4,9 +4,27 @@ Personal dotfiles using Git and symlinks to synchronise configuration files acro
 
 ## Quick Start
 
+On a fresh machine:
+
+1. Create an SSH key with `ssh-keygen -t ed25519`, and add the public key to [GitHub](https://github.com/settings/keys) as both an authentication key and a signing key
+2. Clone the repository:
+   ```bash
+   git clone git@github.com:DrBarnabus/dotfiles.git ~/.dotfiles
+   ```
+3. Follow the steps for your [platform](#platform-support), which install the dependencies and run `./scripts/install.sh`
+4. Set the signing key, as commits fail without one:
+   ```bash
+   git config --file ~/.gitconfig.local user.signingkey ~/.ssh/id_ed25519.pub
+   ```
+5. Add the public key to `files/git/.gitallowedsigners`, so its signatures verify locally
+
+`~/.gitconfig.local` is not tracked, and overrides anything in the tracked `.gitconfig`.
+
+Afterwards:
+
 ```bash
-./scripts/install.sh    # Initial setup (creates symlinks, imports files)
-./scripts/update.sh     # Pull changes and re-sync
+./scripts/install.sh    # Create symlinks and import files (safe to re-run)
+./scripts/update.sh     # Pull changes, verify symlinks and re-sync extracted fields
 ```
 
 ## Managing Configurations
@@ -90,6 +108,8 @@ Detected automatically: `linux`, `darwin`, `wsl`, `windows` (Git Bash/MSYS2).
 - **oh-my-posh** — Shell prompt theme
 - **fnm** — Node.js version manager
 - **Node.js** — JavaScript runtime (installed via fnm)
+- **rustup** — Rust toolchain (needed to install tree-sitter-cli)
+- **gh** — GitHub CLI
 - **make** — Build tool
 - **gcc** — C compiler
 - **llvm** — Compiler toolchain (needed by tree-sitter-cli)
@@ -108,18 +128,24 @@ The following auto-install on first launch and do not need manual setup:
 1. Install [Git for Windows](https://gitforwindows.org) (provides Git Bash)
 2. Install zsh into Git for Windows — download the [zsh MSYS2 package](https://packages.msys2.org/packages/zsh), extract with `zstd` and copy into the Git for Windows install directory
 3. Enable **Developer Mode**: Settings > For Developers (grants symlink permission)
-4. Enable native symlinks for the initial install (the managed `.bashrc` handles this afterwards):
+4. Install tools:
+   ```bash
+   winget install jqlang.jq Neovim.Neovim junegunn.fzf ajeetdsouza.zoxide sharkdp.bat eza-community.eza dandavison.delta JanDeDobbeleer.OhMyPosh Schniz.fnm Rustlang.Rustup GitHub.cli LLVM.LLVM BurntSushi.ripgrep.MSVC sharkdp.fd
+   ```
+5. Open a new Git Bash window so that `jq` is found, then enable native symlinks (the managed `.bashrc` handles this afterwards) and install:
    ```bash
    export MSYS=winsymlinks:nativestrict
+   ~/.dotfiles/scripts/install.sh
    ```
-5. Install tools:
+6. Open another Git Bash window, so that zsh loads fnm, then:
    ```bash
-   winget install jqlang.jq Neovim.Neovim junegunn.fzf ajeetdsouza.zoxide sharkdp.bat eza-community.eza dandavison.delta JanDeDobbeleer.OhMyPosh Schniz.fnm LLVM.LLVM BurntSushi.ripgrep.MSVC sharkdp.fd
    cargo install --locked tree-sitter-cli
    fnm install --lts
    npm install -g corepack
    corepack enable pnpm
    corepack prepare pnpm@latest --activate
+   rustup component add rust-analyzer
+   gh auth login
    ```
 
 For tools that use different paths on Windows, prefer setting `XDG_CONFIG_HOME=~/.config` for XDG-aware tools. Use `path_overrides` in `dotfiles.json` for tools that ignore XDG.
@@ -133,14 +159,24 @@ sudo apt install git jq zsh unzip build-essential
 Install [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux), then:
 
 ```bash
-brew install neovim fzf zoxide bat eza git-delta oh-my-posh fnm llvm ripgrep fd
+brew install neovim fzf zoxide bat eza git-delta oh-my-posh fnm gh llvm ripgrep fd
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+mkdir -p ~/.local/share/pnpm/bin
+~/.dotfiles/scripts/install.sh
+chsh -s $(which zsh)
+```
+
+Log out and back in, so that zsh loads fnm, Cargo and pnpm, then:
+
+```bash
+rustup component add rust-analyzer
 cargo install --locked tree-sitter-cli
 fnm install --lts
 npm install -g corepack
 corepack enable pnpm
 corepack prepare pnpm@latest --activate
-pnpm add -g wsl-open
-chsh -s $(which zsh)
+pnpm add -g wsl-open    # WSL only
+gh auth login
 ```
 
 On WSL, enable user lingering so herdr-core survives session teardown (from Windows):
@@ -158,10 +194,19 @@ xcode-select --install
 Install [Homebrew](https://brew.sh), then:
 
 ```bash
-brew install jq neovim fzf zoxide bat eza git-delta oh-my-posh fnm llvm ripgrep fd
+brew install jq neovim fzf zoxide bat eza git-delta oh-my-posh fnm gh llvm ripgrep fd
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+~/.dotfiles/scripts/install.sh
+```
+
+Open a new terminal, so that zsh loads fnm and Cargo, then:
+
+```bash
+rustup component add rust-analyzer
 cargo install --locked tree-sitter-cli
 fnm install --lts
 npm install -g corepack
 corepack enable pnpm
 corepack prepare pnpm@latest --activate
+gh auth login
 ```
