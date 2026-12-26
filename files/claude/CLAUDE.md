@@ -13,6 +13,10 @@ You are assisting "Daniel".
 
 The Bash tool runs zsh, not bash. Its `MULTIOS` means `cmd 2>&1 >/dev/null | ...` still sends stdout to the pipe; use `{ cmd >/dev/null } 2>&1 | ...` to pipe only stderr, especially when stdout holds a secret or token.
 
+## Cargo
+
+Run a lone build or test run at full speed. Split the threads between simultaneous ones with `CARGO_BUILD_JOBS` and `NEXTEST_TEST_THREADS`, in subagent briefs too, and run benchmarks alone. Don't set other `CARGO_*` variables ad hoc, since they cause sccache misses.
+
 ## Subagents
 
 You may set `model` and `effort` on Agent calls, and should choose both by the job rather than inheriting the main session's:
