@@ -101,7 +101,7 @@ Verifies and updates existing configurations.
 
 1. Performs git pull (unless --skip-pull)
 2. Verifies all symlinks are correct
-3. Re-syncs extracted JSON fields
+3. Re-syncs extracted JSON fields that differ from the repository, backing up the file and warning about any entries that will be removed
 4. Reports any issues found
 5. Cleans up old backups
 

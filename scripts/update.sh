@@ -120,6 +120,7 @@ sync_extracted_field() {
     local source_path="$1"
     local field="$2"
     local repo_file="$3"
+    local config_name="$4"
 
     if [[ ! -f "$source_path" ]]; then
         log_warn "Source file not found for extraction: $source_path"
@@ -131,12 +132,26 @@ sync_extracted_field() {
         return 1
     fi
 
+    if jq -e --slurpfile extracted "$repo_file" ".$field == \$extracted[0]" "$source_path" >/dev/null 2>&1; then
+        log_success "Field '$field' is already in sync: $source_path"
+        return 0
+    fi
+
+    local dropped_keys
+    dropped_keys=$(jq -r --slurpfile extracted "$repo_file" \
+        "((.$field // {} | keys) - (\$extracted[0] | keys)) | join(\", \")" "$source_path" 2>/dev/null) || dropped_keys=""
+    if [[ -n "$dropped_keys" ]]; then
+        log_warn "Entries in '$field' that are not in the repository will be removed: $dropped_keys"
+    fi
+
     log_info "Re-syncing field '$field' from $repo_file to $source_path"
 
     if [[ "$DRY_RUN" == "true" ]]; then
         log_dry_run "Merge $repo_file content into $source_path field '$field'"
         return 0
     fi
+
+    create_backup "$source_path" "$config_name" || return 1
 
     local temp_file
     temp_file=$(mktemp)
@@ -183,7 +198,7 @@ verify_configuration() {
             repo_file="$REPO_DIR/files/$config_name/$target"
 
             if [[ -f "$repo_file" ]]; then
-                sync_extracted_field "$path" "$field" "$repo_file" || issues=$((issues + 1))
+                sync_extracted_field "$path" "$field" "$repo_file" "$config_name" || issues=$((issues + 1))
             else
                 log_warn "Missing extracted file: $repo_file"
                 issues=$((issues + 1))
