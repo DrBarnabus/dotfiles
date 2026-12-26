@@ -45,19 +45,6 @@
       ]
     },
     {
-      "name": "tmux",
-      "sources": [
-        {
-          "path": "~/.config/tmux",
-          "type": "directory",
-          "symlink_mode": "directory",
-          "platforms": [
-            "!windows"
-          ]
-        }
-      ]
-    },
-    {
       "name": "oh-my-posh",
       "sources": [
         {

@@ -82,7 +82,6 @@ Detected automatically: `linux`, `darwin`, `wsl`, `windows` (Git Bash/MSYS2).
 - **jq** — JSON parsing
 - **zsh** — Shell
 - **neovim** — Editor
-- **tmux** — Terminal multiplexer (not used on Windows)
 - **bat** — File viewer (replaces cat)
 - **eza** — File listing (replaces ls)
 - **fzf** — Fuzzy finder
@@ -103,7 +102,6 @@ The following auto-install on first launch and do not need manual setup:
 - [Zinit](https://github.com/zdharma-continuum/zinit) — Zsh plugin manager
 - [lazy.nvim](https://github.com/folke/lazy.nvim) — Neovim plugin manager
 - [Mason](https://github.com/williamboman/mason.nvim) — Neovim LSP/formatter installer
-- [TPM](https://github.com/tmux-plugins/tpm) — Tmux plugin manager
 
 ### Windows
 
@@ -135,7 +133,7 @@ sudo apt install git jq zsh unzip build-essential
 Install [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux), then:
 
 ```bash
-brew install neovim tmux fzf zoxide bat eza git-delta oh-my-posh fnm llvm ripgrep fd
+brew install neovim fzf zoxide bat eza git-delta oh-my-posh fnm llvm ripgrep fd
 cargo install --locked tree-sitter-cli
 fnm install --lts
 npm install -g corepack
@@ -160,7 +158,7 @@ xcode-select --install
 Install [Homebrew](https://brew.sh), then:
 
 ```bash
-brew install jq neovim tmux fzf zoxide bat eza git-delta oh-my-posh fnm llvm ripgrep fd
+brew install jq neovim fzf zoxide bat eza git-delta oh-my-posh fnm llvm ripgrep fd
 cargo install --locked tree-sitter-cli
 fnm install --lts
 npm install -g corepack

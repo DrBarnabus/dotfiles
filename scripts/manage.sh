@@ -32,7 +32,7 @@ COMMANDS:
         EXAMPLES:
             $(basename "$0") add git ~/.gitconfig ~/.gitignore_global
             $(basename "$0") add ssh ~/.ssh/config
-            $(basename "$0") add tmux ~/.tmux.conf ~/.tmux/
+            $(basename "$0") add vim ~/.vimrc ~/.vim/
             $(basename "$0") add nvim ~/.config/nvim --symlink-mode directory
             $(basename "$0") add claude ~/.claude.json --extract mcpServers:mcp.json
             $(basename "$0") add bash ~/.bashrc --platform linux,wsl
