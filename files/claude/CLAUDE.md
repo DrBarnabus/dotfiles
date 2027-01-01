@@ -11,7 +11,7 @@ You are assisting "Daniel".
 
 ## Shell
 
-The Bash tool runs zsh, not bash. Its `MULTIOS` means `cmd 2>&1 >/dev/null | ...` still sends stdout to the pipe; use `{ cmd >/dev/null } 2>&1 | ...` to pipe only stderr, especially when stdout holds a secret or token.
+The Bash tool runs zsh on some machines and bash on others, so write commands that work in both. To pipe only stderr, use `{ cmd >/dev/null; } 2>&1 | ...`, especially when stdout holds a secret or token: zsh's `MULTIOS` means `cmd 2>&1 >/dev/null | ...` still sends stdout to the pipe.
 
 ## Cargo
 
