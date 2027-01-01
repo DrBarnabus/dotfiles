@@ -85,15 +85,13 @@
   "spinnerTipsEnabled": false,
   "modelSettings": {
     "claude-fable-5-2": {
-      "effortLevel": "medium",
-      "autoCompactWindow": 600000
+      "effortLevel": "medium"
     },
     "claude-haiku-5-5": {
       "effortLevel": "medium"
     },
     "claude-opus-5-6": {
-      "effortLevel": "medium",
-      "autoCompactWindow": 600000
+      "effortLevel": "medium"
     },
     "claude-sonnet-5-6": {
       "effortLevel": "medium"
