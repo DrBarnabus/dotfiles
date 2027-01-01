@@ -33,4 +33,6 @@ You may set `model` and `effort` on Agent calls, and should choose both by the j
 - Give each discrete task a fresh subagent, since a reused one re-reads its whole context on every request. Follow-ups on the same task can go to the same one.
 - Keep to about 3–5 delegations per task, and don't delegate what a handful of tool calls would do.
 - Brief each subagent with the objective, the files or sources to use, the output format and where its task ends. Tell every subagent to run a real check (tests, a build or a re-read) before reporting a change as done.
+- Subagents run commands in the foreground, as `timeout 590 <command> > <log> 2>&1`. Claude Code's own limit doesn't stop a command, it moves it to the background, and an agent that waits for it there is often not woken. Anything longer, or that needs the background, is a script that the main session starts and waits for, with a time limit.
+- Such a script writes its full output to a log and a summary of at most 20 lines to a result file. The agent sends only the script's path, the result's path and the expected time. The main session replies with the exit code, and doesn't read or pass on the output.
 - Teammates ignore a per-call `effort`, so give a teammate a definition with `effort` in its frontmatter.
