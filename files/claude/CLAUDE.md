@@ -25,10 +25,10 @@ You may set `model` and `effort` on Agent calls, and should choose both by the j
 | --- | --- | --- |
 | Searching, locating code, reading docs or pages, summarising | `haiku` | `medium` |
 | Scoped mechanical edits, or parallel work across independent files | `sonnet` | `medium` |
-| Review, ambiguous debugging, design or security questions | `opus` | `high` |
+| Review, ambiguous debugging, design or security questions | `opus` | `medium` |
 
 - Explore already runs on Haiku at `medium`, so needs neither.
-- Raise to `xhigh` only after a `high` attempt has fallen short. `max` is refused.
+- Raise effort one level at a time, and only after an attempt at the level below has fallen short. `max` is refused.
 - A subagent sees only its brief, so delegate work that can be fully briefed; keep changes that depend on this conversation's context in the main session unless it is orchestrating.
 - Give each discrete task a fresh subagent, since a reused one re-reads its whole context on every request. Follow-ups on the same task can go to the same one.
 - Keep to about 3–5 delegations per task, and don't delegate what a handful of tool calls would do.
