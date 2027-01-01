@@ -137,7 +137,7 @@ The following auto-install on first launch and do not need manual setup:
    export MSYS=winsymlinks:nativestrict
    ~/.dotfiles/scripts/install.sh
    ```
-6. Open another Git Bash window, so that zsh loads fnm, then:
+6. Open another Git Bash window, so that it loads fnm, then:
    ```bash
    cargo install --locked tree-sitter-cli
    fnm install --lts
@@ -147,6 +147,12 @@ The following auto-install on first launch and do not need manual setup:
    rustup component add rust-analyzer
    gh auth login
    ```
+7. Set `XDG_CONFIG_HOME` for Windows itself, so that herdr finds its configuration when started outside a shell (from PowerShell):
+   ```powershell
+   [Environment]::SetEnvironmentVariable('XDG_CONFIG_HOME', "$HOME\.config", 'User')
+   ```
+
+herdr is the terminal. `files/herdr-core/config.toml` sets its shell to the `zsh.exe` inside Git for Windows, so panes open in zsh directly, without going through Git Bash. Other Git Bash windows stay in bash.
 
 For tools that use different paths on Windows, prefer setting `XDG_CONFIG_HOME=~/.config` for XDG-aware tools. Use `path_overrides` in `dotfiles.json` for tools that ignore XDG.
 
