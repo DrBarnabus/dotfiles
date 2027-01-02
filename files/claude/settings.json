@@ -96,6 +96,7 @@
       "effortLevel": "medium"
     }
   },
+  "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
