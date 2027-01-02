@@ -106,6 +106,7 @@
   "editorMode": "vim",
   "idleCompaction": false,
   "autoContinueAtUsageLimit": false,
+  "fileCheckpointingEnabled": false,
   "teammateMode": "auto",
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": false,
