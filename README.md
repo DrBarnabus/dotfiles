@@ -98,6 +98,8 @@ Detected automatically: `linux`, `darwin`, `wsl`, `windows` (Git Bash/MSYS2).
 
 - **git** — Version control
 - **jq** — JSON parsing
+- **[herdr](https://herdr.dev)** — Terminal (herdr-app, with herdr-core running the panes)
+- **CaskaydiaCove Nerd Font Mono** — Font set in the herdr-app settings
 - **zsh** — Shell
 - **neovim** — Editor
 - **bat** — File viewer (replaces cat)
