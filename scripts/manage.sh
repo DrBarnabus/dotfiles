@@ -255,7 +255,7 @@ add_configuration() {
     # Update dotfiles.json
     local temp_file
     temp_file=$(mktemp)
-    if jq ".groups += [$new_config]" "$MANIFEST_FILE" > "$temp_file"; then
+    if jq ".groups += [$new_config]" "$MANIFEST_FILE" | tr -d '\r' > "$temp_file"; then
         mv "$temp_file" "$MANIFEST_FILE"
         log_success "Added configuration '$name' to manifest"
     else
@@ -312,7 +312,7 @@ remove_configuration() {
     # Remove from manifest
     local temp_file
     temp_file=$(mktemp)
-    if jq ".groups |= map(select(.name != \"$name\"))" "$MANIFEST_FILE" > "$temp_file"; then
+    if jq ".groups |= map(select(.name != \"$name\"))" "$MANIFEST_FILE" | tr -d '\r' > "$temp_file"; then
         mv "$temp_file" "$MANIFEST_FILE"
         log_success "Removed configuration '$name' from manifest"
     else
