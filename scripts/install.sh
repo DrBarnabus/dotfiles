@@ -306,7 +306,7 @@ main() {
 
         if [[ -z "${XDG_CONFIG_HOME:-}" ]]; then
             log_info "Tip: Set XDG_CONFIG_HOME=~/.config for cross-platform config paths"
-            log_info "Many tools (nvim, alacritty) respect XDG_CONFIG_HOME on all platforms"
+            log_info "Many tools (nvim, herdr) respect XDG_CONFIG_HOME on all platforms"
         fi
     fi
 
