@@ -76,6 +76,7 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "enableArtifact": false,
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
